@@ -6,9 +6,9 @@ import "./styles.css";
 const theme = createTheme({
   palette: {
     mode: "light",
-    background: { default: "#f5f7fb", paper: "#ffffff" },
-    primary: { main: "#2563eb" },
-    secondary: { main: "#7c3aed" },
+    background: { default: "#f3f8fc", paper: "#ffffff" },
+    primary: { main: "#1e3a8a" },
+    secondary: { main: "#0369a1" },
     text: { primary: "#0f172a", secondary: "#475569" },
   },
   typography: {

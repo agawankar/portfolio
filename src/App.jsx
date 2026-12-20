@@ -23,6 +23,7 @@ import MenuIcon from "@mui/icons-material/Menu";
 import ArrowOutwardIcon from "@mui/icons-material/ArrowOutward";
 import DownloadIcon from "@mui/icons-material/Download";
 import EmailOutlinedIcon from "@mui/icons-material/EmailOutlined";
+import GitHubIcon from "@mui/icons-material/GitHub";
 import LinkedInIcon from "@mui/icons-material/LinkedIn";
 import LocationOnOutlinedIcon from "@mui/icons-material/LocationOnOutlined";
 import CodeRoundedIcon from "@mui/icons-material/CodeRounded";
@@ -310,6 +311,35 @@ const projects = [
     tags: ["JavaScript", "jQuery", "JsViews", "E-commerce"],
   },
 ];
+const demos = [
+  {
+    title: "React Coding Challenge",
+    description:
+      "120+ React, JavaScript and HTML interview questions with solutions and live demos.",
+    tags: ["React", "JavaScript", "HTML"],
+    repo: "react-coding-challenge",
+  },
+  {
+    title: "JavaScript DSA Study Library",
+    description:
+      "508 data structure and algorithm problems with optimized and brute-force solutions, dry runs and complexity analysis.",
+    tags: ["JavaScript", "DSA", "Algorithms"],
+    repo: "solved-examples",
+  },
+  {
+    title: "Frontend Quiz",
+    description: "Practice quizzes covering JavaScript, HTML, CSS and React.",
+    tags: ["JavaScript", "HTML", "CSS", "React"],
+    repo: "frontendquiz",
+  },
+  {
+    title: "Dummy E-commerce",
+    description:
+      "Educational React e-commerce demo built on the dummyjson.com API.",
+    tags: ["React", "REST APIs", "E-commerce"],
+    repo: "dummyecommerce",
+  },
+];
 function Nav({ close }) {
   return (
     <Stack
@@ -419,12 +449,25 @@ export default function App() {
           <Container maxWidth="lg">
             <Grid container spacing={6} alignItems="center">
               <Grid size={{ xs: 12, md: 8 }}>
-                <Chip
-                  label="10 YEARS OF WEB DEVELOPMENT · 7 IN REACT"
-                  color="primary"
-                  variant="outlined"
-                  sx={{ mb: 3, fontWeight: 800 }}
-                />
+                <Stack
+                  direction="row"
+                  spacing={1}
+                  flexWrap="wrap"
+                  useFlexGap
+                  sx={{ mb: 3 }}
+                >
+                  <Chip
+                    label="OPEN TO WORK"
+                    color="success"
+                    sx={{ fontWeight: 800 }}
+                  />
+                  <Chip
+                    label="10 YEARS OF WEB DEVELOPMENT · 7 IN REACT"
+                    color="primary"
+                    variant="outlined"
+                    sx={{ fontWeight: 800 }}
+                  />
+                </Stack>
                 <Typography
                   variant="h1"
                   sx={{
@@ -504,6 +547,18 @@ export default function App() {
                     <Stack direction="row" spacing={0.7} alignItems="center">
                       <LinkedInIcon fontSize="small" />
                       <Typography>LinkedIn</Typography>
+                    </Stack>
+                  </Link>
+                  <Link
+                    href="https://github.com/agawankar"
+                    target="_blank"
+                    rel="noreferrer"
+                    underline="hover"
+                    color="inherit"
+                  >
+                    <Stack direction="row" spacing={0.7} alignItems="center">
+                      <GitHubIcon fontSize="small" />
+                      <Typography>GitHub</Typography>
                     </Stack>
                   </Link>
                 </Stack>
@@ -696,7 +751,7 @@ export default function App() {
             <SectionTitle
               eyebrow="SELECTED WORK"
               title="Projects worth talking about."
-              text="A portfolio should make it easy for an interviewer to understand the engineering problems behind the features."
+              text="Engineering problems I've solved in production, and how I approached them."
             />
             <Grid container spacing={3}>
               {projects.map((project) => (
@@ -722,6 +777,67 @@ export default function App() {
                       {project.tags.map((tag) => (
                         <Chip key={tag} label={tag} size="small" />
                       ))}
+                    </Stack>
+                  </Paper>
+                </Grid>
+              ))}
+            </Grid>
+          </Box>
+          <Box id="open-source" sx={{ py: { xs: 9, md: 13 } }}>
+            <SectionTitle
+              eyebrow="OPEN SOURCE & DEMOS"
+              title="Try it, or read the code."
+              text="Personal projects you can open in the browser, with the source on GitHub."
+            />
+            <Grid container spacing={3}>
+              {demos.map((demo) => (
+                <Grid size={{ xs: 12, md: 6 }} key={demo.repo}>
+                  <Paper
+                    className="project-card"
+                    elevation={0}
+                    sx={{ display: "flex", flexDirection: "column" }}
+                  >
+                    <Typography variant="h5" sx={{ fontWeight: 800 }}>
+                      {demo.title}
+                    </Typography>
+                    <Typography
+                      color="text.secondary"
+                      sx={{ mt: 1.5, lineHeight: 1.8 }}
+                    >
+                      {demo.description}
+                    </Typography>
+                    <Stack
+                      direction="row"
+                      spacing={1}
+                      flexWrap="wrap"
+                      useFlexGap
+                      sx={{ mt: 2.5, mb: 3 }}
+                    >
+                      {demo.tags.map((tag) => (
+                        <Chip key={tag} label={tag} size="small" />
+                      ))}
+                    </Stack>
+                    <Stack direction="row" spacing={1.5} sx={{ mt: "auto" }}>
+                      <Button
+                        variant="contained"
+                        endIcon={<ArrowOutwardIcon />}
+                        href={`https://agawankar.github.io/${demo.repo}/`}
+                        target="_blank"
+                        rel="noreferrer"
+                        aria-label={`${demo.title} live demo`}
+                      >
+                        Live Demo
+                      </Button>
+                      <Button
+                        variant="outlined"
+                        startIcon={<GitHubIcon />}
+                        href={`https://github.com/agawankar/${demo.repo}`}
+                        target="_blank"
+                        rel="noreferrer"
+                        aria-label={`${demo.title} source code`}
+                      >
+                        Code
+                      </Button>
                     </Stack>
                   </Paper>
                 </Grid>
@@ -817,6 +933,16 @@ export default function App() {
                   rel="noreferrer"
                 >
                   LinkedIn
+                </Button>
+                <Button
+                  variant="outlined"
+                  size="large"
+                  startIcon={<GitHubIcon />}
+                  href="https://github.com/agawankar"
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  GitHub
                 </Button>
                 <Button
                   variant="outlined"
