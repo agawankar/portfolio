@@ -462,6 +462,12 @@ export default function App() {
                     sx={{ fontWeight: 800 }}
                   />
                   <Chip
+                    label="READY TO RELOCATE ANYWHERE"
+                    color="success"
+                    variant="outlined"
+                    sx={{ fontWeight: 800 }}
+                  />
+                  <Chip
                     label="10 YEARS OF WEB DEVELOPMENT · 7 IN REACT"
                     color="primary"
                     variant="outlined"
@@ -909,7 +915,8 @@ export default function App() {
               >
                 I’m open to senior software engineering opportunities involving
                 React.js, performance engineering, real-time and geospatial
-                applications, and technically challenging products.
+                applications, and technically challenging products. I’m based in
+                Pune, India and ready to relocate anywhere.
               </Typography>
               <Stack
                 direction={{ xs: "column", sm: "row" }}
